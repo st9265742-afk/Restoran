@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}
+<div class="head"><h1>Замовлення №{{ o.id }}, столик {{ o.table_number }}</h1><a href="{{ url_for('edit', key='orders', rid=o.id) }}">Змінити замовлення</a></div>
+<p>Статус: <b>{{ o.status }}</b>. Сума: <b>{{ o.total_sum }} грн</b>. Сплачено: {{ paid }} грн. Залишок: <b>{{ o.total_sum - paid }} грн</b>.</p>
+<form method="post" action="{{ url_for('add_item', oid=o.id) }}" class="search">
+<select name="dish_id">{% for d in dishes %}<option value="{{ d.id }}">{{ d.name }} — {{ d.price }} грн</option>{% endfor %}</select>
+<input type="number" name="quantity" value="1" min="1"><button>Додати страву</button></form>
+<div class="wrap"><table><tr><th>Страва</th><th>К-сть</th><th>Ціна</th><th>Разом</th><th></th></tr>
+{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price }}</td><td>{{ i.line_total }}</td>
+<td class="act"><form method="post" action="{{ url_for('del_item', oid=o.id, iid=i.id) }}"><button class="link">Видалити</button></form></td></tr>
+{% else %}<tr><td>У замовленні ще немає страв.</td></tr>{% endfor %}</table></div>
+<p><a href="{{ url_for('new', key='payments') }}">Зареєструвати оплату</a></p>{% endblock %}

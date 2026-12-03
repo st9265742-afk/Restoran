@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<h1>Звіти</h1>
+<div class="grid">
+<section><h2>Виручка за днями</h2><table>{% for r in revenue %}<tr><td>{{ r.d }}</td><td>{{ r.s }} грн</td></tr>{% else %}<tr><td>Успішних оплат ще немає</td></tr>{% endfor %}</table></section>
+<section><h2>Популярні страви</h2><table>{% for r in top %}<tr><td>{{ r.name }}</td><td>{{ r.n }}</td></tr>{% else %}<tr><td>Замовлень ще немає</td></tr>{% endfor %}</table></section>
+<section><h2>Замовлення за статусами</h2><table>{% for r in statuses %}<tr><td>{{ r.status }}</td><td>{{ r.n }}</td></tr>{% else %}<tr><td>Замовлень ще немає</td></tr>{% endfor %}</table></section>
+<section><h2>Несплачені замовлення</h2><table>{% for r in debts %}<tr><td><a href="{{ url_for('order', oid=r.id) }}">№{{ r.id }}</a></td><td>{{ r.rest }} із {{ r.total_sum }} грн</td></tr>{% else %}<tr><td>Боргів немає</td></tr>{% endfor %}</table></section>
+</div>{% endblock %}

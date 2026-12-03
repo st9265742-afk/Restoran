@@ -1,0 +1,5 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ресторан</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><a class="logo" href="{{ url_for('index') }}">Ресторан</a>
+{% for k, v in ENT.items() %}<a href="{{ url_for('lst', key=k) }}">{{ v.title }}</a>{% endfor %}</nav>
+<main>{% for c, m in get_flashed_messages(with_categories=true) %}<p class="msg {{ c }}">{{ m }}</p>{% endfor %}{% block c %}{% endblock %}</main></body></html>

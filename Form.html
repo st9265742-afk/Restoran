@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}
+<h1>{{ e.title }}: {{ 'зміна запису' if rid else 'новий запис' }}</h1>
+<form method="post" class="form">{% for f in fields %}<label>{{ f.label }}{{ ' *' if f.req }}
+{% if f.kind in ('select', 'fk') %}<select name="{{ f.name }}">{% if not f.req %}<option value="">—</option>{% endif %}
+{% for v, l in f.opts %}<option value="{{ v }}" {{ 'selected' if v|string == f.val|string }}>{{ l }}</option>{% endfor %}</select>
+{% elif f.kind == 'checkbox' %}<input type="checkbox" name="{{ f.name }}" {{ 'checked' if f.val }}>
+{% elif f.kind == 'textarea' %}<textarea name="{{ f.name }}" rows="3">{{ f.val }}</textarea>
+{% else %}<input type="{{ f.kind }}" name="{{ f.name }}" value="{{ f.val }}" step="any" {{ 'required' if f.req }}>{% endif %}</label>{% endfor %}
+<div><button class="btn">Зберегти</button> <a href="{{ url_for('lst', key=key) }}">Скасувати</a></div></form>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}
+<div class="head"><h1>{{ e.title }}</h1><a class="btn" href="{{ url_for('new', key=key) }}">Додати запис</a></div>
+<form class="search"><input name="q" value="{{ s }}" placeholder="Пошук"><button>Знайти</button></form>
+<div class="wrap"><table><tr>{% for k in cols %}<th>{{ labels.get(k, k) }}</th>{% endfor %}<th></th></tr>
+{% for r in rows %}<tr>{% for k in cols %}<td>{% if k in bools %}{{ 'Так' if r[k] else 'Ні' }}{% else %}{{ r[k] if r[k] is not none else '—' }}{% endif %}</td>{% endfor %}
+<td class="act">{% if key == 'orders' %}<a href="{{ url_for('order', oid=r.id) }}">Склад</a>{% endif %}
+<a href="{{ url_for('edit', key=key, rid=r.id) }}">Змінити</a>
+<form method="post" action="{{ url_for('delete', key=key, rid=r.id) }}" onsubmit="return confirm('Видалити запис?')"><button class="link">Видалити</button></form></td></tr>
+{% else %}<tr><td>Записів немає. Додайте перший.</td></tr>{% endfor %}</table></div>{% endblock %}
